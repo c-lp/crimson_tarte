@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta charset="utf-8">
+<title>CRIMSON TARTE — 크림슨 타르트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0d0b0c; color: #d8dade; font-family: 'Noto Serif KR', serif; -webkit-font-smoothing: antialiased; }
+  a { color: #d8dade; text-decoration: none; }
+  a:hover { color: #d0405a; }
+  ::selection { background: #7e0e1f; color: #f0f1f4; }
+</style>
+</helmet>
+
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 40px; background: rgba(13,11,12,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(214,216,222,0.14)">
+  <a href="#top" style="font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.32em; color: #d8dade; white-space: nowrap">CRIMSON&nbsp;TARTE</a>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; gap: 26px; font-size: 13px; letter-spacing: 0.14em; color: #a5a7ad; white-space: nowrap">
+      <a href="#overview" style="color: #a5a7ad">개요</a>
+      <a href="#story" style="color: #a5a7ad">소개</a>
+      <a href="#intent" style="color: #a5a7ad">기획 의도</a>
+      <a href="#characters" style="color: #a5a7ad">등장인물</a>
+      <a href="#symbols" style="color: #a5a7ad">상징</a>
+      <a href="#lore" style="color: #a5a7ad">세계관</a>
+      <a href="#world" style="color: #a5a7ad">장소</a>
+      <a href="#appeal" style="color: #a5a7ad">핵심 매력</a>
+      <a href="#plot" style="color: #a5a7ad">전체 줄거리</a>
+      <a href="#ending" style="color: #c9203c">완결</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ toggleMenu }}" aria-label="메뉴" style="cursor: pointer; background: transparent; border: 1px solid rgba(214,216,222,0.25); color: #d8dade; padding: 8px 14px; font-size: 16px; line-height: 1">☰</button>
+  </sc-if>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 100%; left: 0; right: 0; background: rgba(13,11,12,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(214,216,222,0.14); display: flex; flex-direction: column; padding: 12px 0">
+      <a href="#overview" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">개요</a>
+      <a href="#story" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">소개</a>
+      <a href="#intent" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">기획 의도</a>
+      <a href="#characters" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">등장인물</a>
+      <a href="#symbols" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">상징</a>
+      <a href="#lore" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">세계관</a>
+      <a href="#world" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">장소</a>
+      <a href="#appeal" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">핵심 매력</a>
+      <a href="#plot" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">전체 줄거리</a>
+      <a href="#ending" onClick="{{ closeMenu }}" style="color: #c9203c; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">완결</a>
+    </div>
+  </sc-if>
+</nav>
+<div style="height: 54px"></div>
+
+<header id="top" data-screen-label="Hero" style="position: relative; height: 86vh; min-height: 560px; overflow: hidden">
+  <img src="uploads/Title_cover_image_Crimson Tarte.png" alt="Crimson Tarte cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 30%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,11,12,0.35) 0%, rgba(13,11,12,0) 35%, rgba(13,11,12,0.55) 74%, #0d0b0c 100%)"></div>
+  <sc-if value="{{ showTitleOverlay }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; padding: 0 24px">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 14px">
+        <span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,216,222,0.55))"></span>
+        <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.42em; color: #cfd1d7">A ROMANCE FANTASY OF SWORD &amp; TARTE</span>
+        <span style="display: block; width: 80px; height: 1px; background: linear-gradient(270deg, transparent, rgba(214,216,222,0.55))"></span>
+      </div>
+      <div style="margin-top: 12px; font-size: 14px; letter-spacing: 0.22em; color: #a5a7ad">장편 로맨스 판타지 웹소설 · 작품 소개</div>
+    </div>
+  </sc-if>
+</header>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 32px">
+
+  <section id="overview" data-screen-label="작품 개요" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">OVERVIEW</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">작품 개요</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <div style="border: 1px solid rgba(214,216,222,0.16); background: #141113; padding: 46px 52px; display: grid; grid-template-columns: 130px 1fr; row-gap: 26px; column-gap: 36px; font-size: 16px; line-height: 1.75">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">제목</div>
+      <div style="color: #eceef2; font-size: 18px; letter-spacing: 0.06em">크림슨 타르트 <span style="font-family: 'Cormorant Garamond', serif; color: #c9203c">CRIMSON TARTE</span></div>
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">작품 유형</div>
+      <div>장편 로맨스 판타지 웹소설</div>
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">장르</div>
+      <div>로맨스 판타지 · 전쟁 · 궁정 잠입 · 정치 암투 · 선악 반전 · 비극</div>
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">배경</div>
+      <div>세르카디아 제국과 브레노르 왕국의 백년전쟁 종전 직후. 주요 무대는 북부 몽테르 공작령, 브레발 국경, 황도와 황궁.</div>
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">핵심 갈등</div>
+      <div>충성과 복종 / 사랑과 소유 / 재능과 신분 / 정통성과 통치 / 개인의 자유와 국가의 안정</div>
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #9a9ca3; padding-top: 4px">핵심 독자층</div>
+      <div>능력 여주, 집착·후회 남주, 정치 반전, 대형 전쟁·궁정 플롯, 강한 여운의 엔딩을 선호하는 독자</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px">
+      <span style="border: 1px solid rgba(201,32,60,0.45); color: #d0405a; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">주종관계</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">집착남주</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">후회남주</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">삼각관계</span>
+      <span style="border: 1px solid rgba(201,32,60,0.45); color: #d0405a; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">능력여주</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">하녀출신</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">전쟁영웅</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">정체숨김</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">황궁잠입</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">선악반전</span>
+      <span style="border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">비극적 구원</span>
+      <span style="border: 1px solid rgba(201,32,60,0.45); color: #d0405a; padding: 7px 16px; font-size: 13px; letter-spacing: 0.1em">여주황제</span>
+    </div>
+  </section>
+
+  <section id="story" data-screen-label="소개" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 52px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">SYNOPSIS</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">한 줄 소개</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <blockquote style="margin: 0 auto; max-width: 780px; text-align: center; font-size: 26px; font-weight: 400; line-height: 1.9; color: #eceef2; letter-spacing: 0.02em">
+      <span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 0; vertical-align: -14px">“</span>
+      자신이 충성을 맹세한 남자를 황제로 만들기 위해 궁에 잠입했지만, 그곳의 젊은 황제에게 사랑에 빠져 버린 여검사.
+      <span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 0; vertical-align: -14px">”</span>
+    </blockquote>
+    <div style="margin-top: 84px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid rgba(214,216,222,0.16); background: #141113">
+      <div style="padding: 40px 28px; text-align: center; border-right: 1px solid rgba(214,216,222,0.12)">
+        <div style="width: 8px; height: 8px; border: 1px solid rgba(214,216,222,0.5); transform: rotate(45deg); margin: 0 auto 16px"></div>
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; color: #9a9ca3">THE DUKE</div>
+        <div style="margin-top: 12px; font-size: 21px; color: #eceef2; letter-spacing: 0.08em">트리스탄</div>
+        <div style="margin-top: 10px; font-size: 14px; color: #a5a7ad; line-height: 1.7">제국 최강의 공작.<br>백년전쟁을 끝낸 검.</div>
+      </div>
+      <div style="padding: 40px 28px; text-align: center; border-right: 1px solid rgba(214,216,222,0.12); background: rgba(126,14,31,0.12)">
+        <div style="width: 8px; height: 8px; background: #a51226; transform: rotate(45deg); margin: 0 auto 16px"></div>
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; color: #d0405a">THE SHADOW</div>
+        <div style="margin-top: 12px; font-size: 21px; color: #eceef2; letter-spacing: 0.08em">이네스</div>
+        <div style="margin-top: 10px; font-size: 14px; color: #a5a7ad; line-height: 1.7">공작의 얼굴 없는 그림자.<br>제국 2위의 검사.</div>
+      </div>
+      <div style="padding: 40px 28px; text-align: center">
+        <div style="width: 8px; height: 8px; border: 1px solid rgba(214,216,222,0.5); transform: rotate(45deg); margin: 0 auto 16px"></div>
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; color: #9a9ca3">THE EMPEROR</div>
+        <div style="margin-top: 12px; font-size: 21px; color: #eceef2; letter-spacing: 0.08em">세라핀</div>
+        <div style="margin-top: 10px; font-size: 14px; color: #a5a7ad; line-height: 1.7">온화한 얼굴의 황태자,<br>그리고 젊은 황제.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intent" data-screen-label="기획 의도" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">INTENTION</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">기획 의도</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <div style="display: grid; gap: 18px">
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">I</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">사랑과 소유의 차이</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">트리스탄은 이네스를 누구보다 사랑하지만 보호·명령·감금으로 표현한다. 그의 구원은 그녀를 차지하는 것이 아니라 전 생명을 내주고 자유롭게 놓아주는 순간 완성된다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">II</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">신분이 아닌 능력으로 서는 여주</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">이네스는 숨겨진 귀족 혈통이 아니라 전쟁 고아·하녀 출신이다. 검·활·지략으로 자신을 증명하고, 최종적으로 누구의 대리인도 아닌 자신의 이름으로 황좌에 오른다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">III</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">선한 얼굴과 선한 선택의 분리</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">냉혹한 반역자 트리스탄과 온화한 개혁 군주 세라핀의 인상을 뒤집어, 상대의 거부할 권리를 인정하는가를 선악의 기준으로 삼는다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">IV</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">주종관계와 삼각관계를 성장 구조로 결합</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">이네스는 트리스탄의 통제와 세라핀의 조건부 존중을 모두 통과하며 자신의 판단권을 획득한다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">V</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">달콤함과 피가 공존하는 비극적 구원</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">핏빛 라즈베리 타르트가 장난·화해·붙잡아 달라는 신호·상실 이후의 삶을 관통한다.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters" data-screen-label="등장인물" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 64px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">DRAMATIS PERSONAE</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">등장인물</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+
+    <article style="display: grid; grid-template-columns: 380px 1fr; gap: 52px; align-items: center; margin-bottom: 96px">
+      <div style="border: 1px solid rgba(214,216,222,0.2); padding: 10px; background: #141113">
+        <img src="uploads/이네스.png" alt="이네스" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover">
+      </div>
+      <div>
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.34em; color: #d0405a">THE FACELESS SHADOW · 여주인공</div>
+        <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">이네스</h3>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Ines — Shadow of House Montère</div>
+        <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">전쟁 고아이자 하녀 출신. 그러나 제국 2위의 검사이며 최고 수준의 전략가다. 트리스탄의 얼굴 없는 그림자로 살아왔으나, 명령을 거스르고 황궁에 잠입하며 처음으로 자신의 판단으로 움직이기 시작한다. 검은 복면 아래에서 검과 활, 지략으로 스스로를 증명해 온 행동형 능력 여주.</p>
+        <details style="margin-top: 26px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
+          <img src="uploads/이네스_character sheet.png" alt="이네스 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16)">
+        </details>
+      </div>
+    </article>
+
+    <article style="display: grid; grid-template-columns: 1fr 380px; gap: 52px; align-items: center; margin-bottom: 96px">
+      <div style="order: 1; text-align: right">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.34em; color: #9a9ca3">THE CRIMSON DUKE · 남주인공</div>
+        <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">트리스탄 드 몽테르</h3>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Tristan de Montère — Duke of Montère</div>
+        <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">브레노르와의 백년전쟁을 끝낸 제국 최강의 공작이자 검성(劍聖). 빼앗긴 황위를 되찾기 위해 반역을 준비하는 냉혹한 전쟁 영웅으로 보이지만, 이야기의 실제 구원자다. 이네스를 누구보다 사랑하면서도 그 사랑을 보호와 명령, 감금으로밖에 표현하지 못한다. 좌우명 — “Strength is not given. It is demonstrated.”</p>
+        <details style="margin-top: 26px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
+          <img src="uploads/트리스탄_character sheet.png" alt="트리스탄 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16); text-align: left">
+        </details>
+      </div>
+      <div style="order: 2; border: 1px solid rgba(214,216,222,0.2); padding: 10px; background: #141113">
+        <img src="uploads/트리스탄.png" alt="트리스탄 드 몽테르" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover">
+      </div>
+    </article>
+
+    <article style="display: grid; grid-template-columns: 380px 1fr; gap: 52px; align-items: center">
+      <div style="border: 1px solid rgba(214,216,222,0.2); padding: 10px; background: #141113">
+        <img src="uploads/세라핀.png" alt="세라핀 아우렐리우스" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover">
+      </div>
+      <div>
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.34em; color: #9a9ca3">THE GENTLE EMPEROR · 대적자</div>
+        <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">세라핀 아우렐리우스</h3>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Seraphin Aurelius — Crown Prince, the Young Emperor</div>
+        <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">온화한 개혁 군주의 얼굴을 한 황태자이자 젊은 황제. 잠입한 이네스의 마음을 여는 다정한 존중의 인물처럼 보이지만, 그 존중은 처음부터 조건부였다. 선한 얼굴과 선한 선택이 같지 않음을 보여 주는, 이 이야기의 가장 서늘한 반전. 신조 — “Wisdom guides. Grace protects.”</p>
+        <details style="margin-top: 26px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
+          <img src="uploads/세라핀_character sheet.png" alt="세라핀 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16)">
+        </details>
+      </div>
+    </article>
+  </section>
+
+  <section id="symbols" data-screen-label="상징" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">SWORD &amp; TARTE</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">제목의 의미 · 상징</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 340px; gap: 44px; align-items: start">
+      <div style="border: 1px solid rgba(214,216,222,0.16); background: #141113; padding: 44px 48px">
+        <p style="margin: 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">‘크림슨 타르트’는 설탕에 졸여 핏빛으로 빛나는 라즈베리 타르트다. 어린 이네스가 단것을 금지당한 트리스탄을 위해 훔쳐 온 타르트를 둘이 반으로 나누어 먹은 뒤, 두 사람 사이의 애정과 화해를 대신하는 암호가 된다.</p>
+        <p style="margin: 20px 0 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">황궁으로 떠나기 전 이네스가 서재에 남긴 타르트는 <em style="color: #d0405a; font-style: normal">‘명령은 거스르지만 당신이 와서 나를 붙잡아 주기를 바란다’</em>는 신호다. 마지막에는 사랑을 소유로 착각한 트리스탄이 생명을 모두 내어 주며 그녀를 놓아주고, 이네스가 그 생명으로 살아가면서 달콤함과 피, 집착과 해방이라는 의미가 완성된다.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px">
+          <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">보랏빛 대검</span>
+          <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">푸른 마검</span>
+          <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">검은 복면</span>
+          <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">몽테르 팬던트</span>
+          <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">핏빛 타르트</span>
+        </div>
+      </div>
+      <div style="display: grid; gap: 22px">
+        <div>
+          <image-slot id="tarte-art" shape="rect" style="width: 100%; height: 260px" src="uploads/lasberry_tart_image.png" placeholder="핏빛 라즈베리 타르트 일러스트"></image-slot>
+          <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">크림슨 타르트 — 두 사람의 암호</div>
+        </div>
+        <div>
+          <image-slot id="swords-art" shape="rect" style="width: 100%; height: 260px" src="uploads/2swords_image.png" placeholder="보랏빛 대검 · 푸른 마검 일러스트"></image-slot>
+          <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">두 개의 마검</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lore" data-screen-label="세계관 핵심 설정" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">WORLD SETTING</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">세계관 · 핵심 설정</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">TWO NATIONS · 두 개의 나라</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 64px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 32px 36px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">국가</div>
+        <div style="margin: 10px 0 12px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">세르카디아 제국</div>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">팔공국 연합을 세르카디아 공국이 정치·행정·기록 조작으로 장악해 세운 제국. 아우렐리우스 황가는 태양·황금·중앙집권·문명·평화를 상징하지만, 건국의 정통성은 몽테르의 희생을 훔친 데서 출발한다.</p>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(214,216,222,0.1); font-size: 13px; line-height: 1.75; color: #d0405a">트리스탄의 반역에 정통성을 부여하고, 세라핀의 개혁과 폭력성을 동시에 성립시킨다.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 32px 36px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">국가</div>
+        <div style="margin: 10px 0 12px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">브레노르 왕국</div>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">세르카디아와 국경을 맞댄 산악·고원 군사왕국. 광산·요새·중장기병이 강점이다. 전쟁 자체는 진짜였으나 양국 왕실은 종전 직전마다 협상을 깨고 전쟁 강도를 조절해 권력 유지에 이용했다.</p>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(214,216,222,0.1); font-size: 13px; line-height: 1.75; color: #d0405a">‘끝날 수 없던 전쟁’이 아니라 ‘끝낼 수 있었으나 끝내지 않은 전쟁’이라는 핵심 반전.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">THE OLD ORDER · 제국 이전의 질서</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 64px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">역사</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">팔공국 연합</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르·로슈브륀·브레발·발레린·오멜라크·코르벨·벨마레·세르카디아의 여덟 공국. 독립된 법·군대·세금을 유지하며 외교와 국방은 연합회의에서 결정했다. 제국 이전의 합법적 질서이자 몽테르의 본래 지위.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">가문</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르 공작가</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">연합의 실질적 수장이자 최대 군사·재정 부담자. 가주와 후계자가 직접 전장에 나서는 검의 귀족. 제국 수립 뒤 ‘자비로 살아남은 반역 가문’으로 왜곡되며 영구 국경 방위 의무를 진다.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">영지</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">북방칠령</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르 공작령과 여섯 백작령. 철·곡물·군마·목재·소금·항구를 갖춰 황실 보급 없이 전쟁 수행이 가능하다. 트리스탄의 독립 군사 기반이자 황실이 그를 두려워하는 현실적 이유.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">SWORD &amp; SORCERY · 검과 마력</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px">
+      <div style="border: 1px solid rgba(126,14,31,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 32px 36px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">전투 — 트리스탄</div>
+        <div style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #eceef2">“길을 가르는 검”</div>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">정면 돌파, 압도적 파괴력, 대검, 전장 전체를 밀어붙이는 지휘. 제국 최강. 그의 대검에는 보랏빛 마력 흔적이 타오른다.</p>
+      </div>
+      <div style="border: 1px solid rgba(126,14,31,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 32px 36px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">전투 — 이네스</div>
+        <div style="margin: 12px 0 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #eceef2">“그 검이 향할 곳을 정하는 그림자”</div>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">방어·변칙·활·단검·잠입·매복·지형 활용·정보전·전술 판단. 트리스탄 다음가는 검사. 그녀의 검에는 푸른빛 마력 흔적이 흐른다.</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 64px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">마법</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">검술과 마검</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">고도의 검술과 마력 운용이 결합되면 검에 불꽃 같은 마력 흔적이 발생한다. 두 인물의 전투 방식과 관계를 시각적으로 대비하는 장치.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">생명</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">생명력 전이</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">생명력은 마력과 별개의 근원적 힘. 직접 접촉과 강한 의지가 필요하고 죽은 자는 살릴 수 없다. 한 번 생명이 오가면 두 사람 사이에 ‘생명의 길’이 남는다 — 결말의 전 생명력 이전으로 회수되는 설정.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">군사</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르군</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">황실 명령보다 현장 판단과 민간 보호를 우선한다. 독자 생산·민간 상단·국경 제후 협력·정예 그림자 조직으로 황실의 전쟁 균형을 깨고 브레노르를 압도한다.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">SOCIETY &amp; POWER · 사회와 권력</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">사회</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">신분과 교육</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">귀족과 평민의 교육 기회가 엄격히 구분되고 평민 여성의 정식 검술·전술 교육은 거의 불가능하다. 트리스탄의 발탁이 구원이면서도 충성을 대가로 한 계약이 되는 이유.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">기관</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">무훈원</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르의 페이지·스콰이어·기사 수련생이 문자·역사·전술·검술을 배우는 교육 기관. 이네스가 수업을 훔쳐 듣고 자신의 재능을 증명하는 성장 무대.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">기관</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">황실 서고 3중 구조</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">일반 역사서고 → 제1비밀서고 → 황제 인장과 황실 직계 마력으로만 열리는 최심부 서고. 외부 서고에는 사실과 거짓을 섞은 통제된 기록이 남아, 같은 사건의 의미가 후반에 뒤집힌다.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">정치</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">세라핀의 통치 철학</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">제국의 통합과 전쟁 종식을 진심으로 원하지만, 전체의 안정에 개인의 자유와 생명을 희생할 수 있다고 본다. 친절과 개혁은 진심이나 존중은 황실을 선택할 때만 유효하다 — ‘온화한 얼굴의 폭력’.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">상징</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르 문장</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">검은 산을 가르는 은빛 장검. 직속 가신은 은색·검정·터키석 팬던트를 착용한다. 이네스의 소속과 계약, 그리고 세라핀이 그녀의 정체를 알아채는 단서.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 30px 32px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">법 · 제도</div>
+        <div style="margin: 10px 0 12px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">여제 즉위 후 개혁</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">전쟁 기록 공개, 브레노르와의 진정한 평화조약, 평민·여성에게 무훈원 교육 개방, 황실의 생명력 연구 금지. 몽테르의 군사 기반과 세라핀의 유효한 행정 개혁을 결합해 새로운 질서를 세운다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="world" data-screen-label="세계관 · 장소" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">STAGES</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">세계관 · 장소</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+      <p style="max-width: 640px; margin: 26px auto 0; font-size: 15.5px; line-height: 1.95; color: #a5a7ad">세르카디아 제국과 브레노르 왕국의 백년전쟁, 그 종전 직후. 이야기는 세 개의 무대를 오간다.</p>
+    </div>
+    <div style="margin-bottom: 22px">
+      <image-slot id="world-map" shape="rect" fit="contain" style="width: 100%; aspect-ratio: 1672 / 941; height: auto" src="uploads/세르카디아 제국 - 백년전쟁 종전 직후.png" placeholder="세르카디아 제국 지도 / 전경 일러스트"></image-slot>
+      <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">세르카디아 제국 — 백년전쟁 종전 직후</div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px">
+      <div>
+        <image-slot id="place-montere" shape="rect" style="width: 100%; height: 220px" placeholder="몽테르 공작령 일러스트"></image-slot>
+        <div style="margin-top: 14px; text-align: center">
+          <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">북부 몽테르 공작령</div>
+          <div style="margin-top: 6px; font-size: 13.5px; color: #9a9ca3; line-height: 1.7">트리스탄과 이네스의 본거지.<br>반역이 준비되는 땅.</div>
+        </div>
+      </div>
+      <div>
+        <image-slot id="place-breval" shape="rect" style="width: 100%; height: 220px" placeholder="브레발 국경 일러스트"></image-slot>
+        <div style="margin-top: 14px; text-align: center">
+          <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">브레발 국경</div>
+          <div style="margin-top: 6px; font-size: 13.5px; color: #9a9ca3; line-height: 1.7">백년전쟁의 최전선.<br>두 사람의 검이 증명된 곳.</div>
+        </div>
+      </div>
+      <div>
+        <image-slot id="place-palace" shape="rect" style="width: 100%; height: 220px" placeholder="황도 · 황궁 일러스트"></image-slot>
+        <div style="margin-top: 14px; text-align: center">
+          <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">황도와 황궁</div>
+          <div style="margin-top: 6px; font-size: 13.5px; color: #9a9ca3; line-height: 1.7">세라핀의 무대.<br>이네스가 잠입하는 심장부.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appeal" data-screen-label="핵심 매력" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">APPEAL</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">핵심 매력</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 01</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">하녀 출신이지만 제국 2위의 검사이자 최고 수준의 전략가인 행동형 능력 여주.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 02</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">발탁과 충성에서 시작해 소유·반항·감금·이탈·희생·황위 계승으로 확장되는 장기 주종 로맨스.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 03</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">전쟁·황궁 잠입·황위 찬탈·마검 액션·생명력 전이를 결합한 대형 판타지 플롯.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 04</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">냉혹한 공작이 실제 구원자, 온화한 황제가 실제 적대자인 정치적 선악 반전.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 05</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">보랏빛 대검·푸른 마검·검은 복면·몽테르 팬던트·핏빛 타르트라는 반복 가능한 강한 시각 상징.</div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 34px 36px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.24em; color: #7e0e1f">No. 06</div>
+        <div style="margin-top: 12px; font-size: 15.5px; line-height: 1.9; color: #c8cad0">남주 사망, 여주 생존, 여제 즉위, 유복자 탄생으로 이어지는 비극적 카타르시스와 역사적 성취.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plot" data-screen-label="전체 줄거리" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">FULL PLOT — SPOILER</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">전체 줄거리</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <sc-if value="{{ guard }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid rgba(201,32,60,0.4); background: #141113; padding: 80px 40px; text-align: center">
+        <div style="font-size: 15px; letter-spacing: 0.1em; color: #a5a7ad; margin-bottom: 24px">프롤로그부터 에필로그까지, 이야기 전체가 담겨 있습니다.</div>
+        <button onClick="{{ reveal }}" style="cursor: pointer; background: #7e0e1f; color: #f0f1f4; border: none; padding: 14px 34px; font-family: inherit; font-size: 14px; letter-spacing: 0.2em">스포일러 열기 ✦</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width: 860px; margin: 0 auto; border-left: 1px solid rgba(214,216,222,0.18); padding-left: 0">
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #0d0b0c; border: 1px solid rgba(214,216,222,0.6); transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PROLOGUE</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">전쟁터의 아이</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">열세 살 공작 트리스탄이 폐허가 된 전장에서 살아남은 여덟 살 이네스를 데려와 몽테르 공작저의 하녀로 보낸다. 이네스의 고향 습격은 훗날 양국 왕실이 종전 여론을 꺾기 위해 의도적으로 일으킨 사건으로 밝혀진다 — 두 사람의 만남 자체가 황실이 만든 전쟁의 결과였다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART I</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">주군과 그림자의 계약</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">하녀 일에는 서툰 이네스가 기사 수업을 숨어 듣다 트리스탄의 목검 시험을 통과한다. 평생 그의 그림자가 되는 대가로 교육을 받기로 하자, 트리스탄은 즉시 그녀를 사고사한 것으로 공표한다. 6년간 북쪽 비밀 별관에서 마검술·전술·잠입을 수련한 이네스는 열네 살에 맞춤 복면과 검을 받아 정식 ‘몽테르의 그림자’로 세상에 나선다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART II</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">크림슨 타르트</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">트리스탄이 서툴게 골라 온 라즈베리 잼 타르트. 단것을 싫어하면서도 “자신이 좋아해 가져왔다”고 둘러댄 탓에, 이네스는 밤에 복면을 쓰고 주방에 잠입해 타르트를 서재로 가져온다. 명령 밖 행동에 격노한 트리스탄은 그러나 돌아서는 그녀를 다시 세워 타르트를 반으로 나눈다. 타르트는 두 사람의 애정과 화해를 대신하는 암호가 된다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART III</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">백년전쟁의 두 개의 마검</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">성장한 트리스탄과 이네스는 보랏빛 대검과 푸른 마검으로 브레노르 전선을 휩쓴다. 세간은 얼굴 없는 그림자를 남성 기사로 추측하고, ‘두 개의 마검이 나타난 전장은 반드시 승리한다’는 전설이 퍼진다. 황실은 보급과 정보를 조절하며 몽테르를 국경에 소모시킨다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART IV</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">생명력 전이의 첫 사건</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">황실이 강요한 공세에서 몽테르군이 함정에 빠지고 트리스탄이 치명상을 입는다. 이네스는 무의식적으로 자신의 생명 일부를 넘겨 그를 살리고, 두 사람 사이에 생명의 길이 형성된다. 트리스탄은 그 원리를 모른 채 그녀의 쇠약을 마력 소진으로 오해한다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART V</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">예상 밖의 종전</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">트리스탄은 황실을 신뢰하지 않는 독자 체계를 구축하고, 황실이 계산한 균형을 깨 브레노르 주력군과 핵심 요새를 압도한다. 전쟁을 계속하려던 양국 왕실은 공개적으로 브레노르를 구할 수 없어 종전을 받아들인다. 전쟁도 죽음도 진짜였으나, ‘끝낼 수 없었다’는 믿음만이 거짓이었다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART VI</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">승전의 밤과 반역 준비</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">종전 연회의 밤, 두 사람은 서로 합의한 하룻밤을 보내지만 다음 날 트리스탄은 다시 주군과 그림자의 언어로 돌아간다. 이때 아이가 잉태된다. 종전으로 명분을 잃은 황실은 트리스탄 제거를 준비하고, 트리스탄은 황실 전복과 몽테르 황위 복권을 준비하면서도 가장 중요한 황궁 임무에서 이네스를 배제한다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART VII</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">명을 거스른 황궁 잠입</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">약한 자객들이 연이어 실패하자 이네스가 도발한다 — “고작 하녀 한 명….” 트리스탄은 진심을 말하지 못하고 정찰 임무를 허락한다. 이네스는 서재에 타르트를 남기고 떠난다. ‘명령은 거스르지만, 당신이 와서 나를 붙잡아 주기를 바란다’는 신호였다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART VIII</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">온화한 황태자</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">하녀로 잠입한 이네스는 실수를 너그럽게 받아들이고 정책 의견까지 듣는 세라핀을 만난다. 선황 사망 뒤 세라핀이 즉위하며 이네스는 가까운 시종이 된다. 처음으로 하녀도 그림자도 아닌 한 사람으로 존중받는다고 느낀 그녀는 마음을 연다 — 그의 개혁과 평화 의지는 진심이지만, 그는 이네스를 전략 자산으로 보고 있다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART IX</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">1차 황실 서고 조사</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">이네스는 일반 역사서고와 제1비밀서고에서 조작된 건국사와 몽테르의 황명 불복종 기록 — 철수 명령 거부, 군량 강탈, 황실 지휘관 처형 — 을 발견한다. 실제 사망자 명단과 트리스탄의 서명 앞에서, 그가 수많은 생명을 건 무모한 영웅이었을 수 있다고 오해하기 시작한다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART X</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">황궁의 폭발</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">종전 보고를 위해 온 트리스탄이 세라핀과 이네스가 함께 웃는 모습을 보고 이성을 잃는다. 황궁과 근위대를 파괴하고 세라핀을 죽이려다 실패한 뒤 이네스를 강제로 공작저로 데려간다. 세라핀은 이를 명분으로 몽테르를 공식 반역자로 선포한다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XI</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">감금과 전면전</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">트리스탄은 이네스를 가두고 사랑을 인정하라고 요구한다. 이네스는 그를 사랑하면서도, 자발성을 감금으로 요구하는 모순을 거부한다. 세라핀은 제국 질서를 명분으로 황실군을 이끌고 몽테르 토벌에 나선다 — 사랑도, 소유도, 국가 질서도 같은 방식으로 개인을 억압한다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XII</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">이네스의 탈출</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">대규모 학살을 막기 위해 이네스는 결박을 풀고 공작저를 탈출해 세라핀에게 향한다. 어느 남자를 선택한 것이 아니라, 즉각적인 내전을 막으려는 판단 — 처음으로 주군과 황제 모두의 명령을 벗어나 자신의 판단으로 움직인다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XIII</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">최심부 서고의 진실</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">기사단장 작위와 자유를 제안받은 이네스는 그러나 최심부 서고와 금고에서 건국 원본과 세르카디아·브레노르 비밀 협약을 발견한다. 양국 왕실은 세대마다 협약을 갱신하며 전쟁을 의도적으로 연장해 왔다. 1차 조사에서 본 모든 기록의 의미가 뒤집히고, 트리스탄의 불복종은 더 많은 사람을 살리기 위한 것이었음이 드러난다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XIV</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">세라핀의 본색</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">세라핀은 처음부터 이네스의 정체와 생명 연결까지 알고 있었고, 황실을 선택할 때만 자유를 허락하려 했다. “전쟁이 없었다면 제국은 여덟 조각으로 갈라졌다” — 희생을 통치 비용으로 정당화하는 그를 거부하고 진실을 공개하려 하자, 세라핀이 직접 이네스를 벤다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XV</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">그때 그 말을 했어야 했다</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">황궁에 도착한 트리스탄이 근위대를 돌파하고, 죽어가는 이네스에게 전 생명력을 쏟아붓는다. ‘고작 하녀 한 명…’에 그렇다고 답했어야 했다고 고백하며, ‘앞으로는 누구의 그림자도 되지 말라’는 말로 계약과 명령을 끝내고 죽는다. 처음으로 황위도 가문도 소유도 아닌, 그녀를 선택한 순간이었다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XVI</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">트리스탄의 마지막 꿈</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">트리스탄은 이네스와 평범한 부부가 되어 아이를 낳고 타르트를 나누어 먹는 꿈속에서 죽는다. 황위도 공작위도 없는 삶이 그가 실제로 가장 원했던 삶이었음이 드러난다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 46px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #7e0e1f; transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">PART XVII</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">얼굴 없는 여제</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">되살아난 이네스가 푸른 마검과 트리스탄의 대검을 함께 들어 세라핀을 쓰러뜨린다. 원본 문서를 공개하고 스스로 황좌에 앉는다 — 누구의 대리인도 섭정도 아닌, 정복자이자 진실 공개자로. 복면은 정체 은폐에서 왕권의 상징으로 바뀐다.</p>
+        </div>
+        <div style="position: relative; padding: 0 0 8px 46px">
+          <span style="position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; background: #0d0b0c; border: 1px solid rgba(214,216,222,0.6); transform: rotate(45deg)"></span>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.3em; color: #d0405a">EPILOGUE</div>
+          <div style="margin: 6px 0 10px; font-size: 20px; color: #eceef2; letter-spacing: 0.05em">크림슨 타르트</div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.95; color: #a5a7ad">이네스는 자신에게 몽테르 공작위를 수여하고 ‘이네스 드 몽테르’가 되어 가문을 황가로 복권한다. 열 달 뒤 트리스탄을 빼닮은 아들을 낳고, 다른 배우자를 두지 않는다. 황금기를 연 뒤 아들에게 황위를 물려주고 — 기일의 타르트를 아들과 반으로 나누며, 붙잡아 달라는 신호는 남겨진 삶의 계승으로 바뀐다.</p>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="ending" data-screen-label="완결 방향" style="padding: 110px 0 60px">
+    <div style="text-align: center; margin-bottom: 52px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">FINALE — SPOILER</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">로그라인 · 완결 방향</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <sc-if value="{{ guard }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid rgba(201,32,60,0.4); background: #141113; padding: 80px 40px; text-align: center">
+        <div style="font-size: 15px; letter-spacing: 0.1em; color: #a5a7ad; margin-bottom: 24px">이 구역은 결말 전체를 포함합니다.</div>
+        <button onClick="{{ reveal }}" style="cursor: pointer; background: #7e0e1f; color: #f0f1f4; border: none; padding: 14px 34px; font-family: inherit; font-size: 14px; letter-spacing: 0.2em">스포일러 열기 ✦</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ tabFinale }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 36px">
+          <button style="cursor: default; background: rgba(126,14,31,0.25); border: 1px solid rgba(201,32,60,0.6); color: #eceef2; padding: 12px 26px; font-family: inherit; font-size: 13.5px; letter-spacing: 0.12em">로그라인 · 완결 방향</button>
+          <button onClick="{{ pickFounding }}" style="cursor: pointer; background: transparent; border: 1px solid rgba(214,216,222,0.2); color: #9a9ca3; padding: 12px 26px; font-family: inherit; font-size: 13.5px; letter-spacing: 0.12em">세르카디아 건국 배경</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tabFounding }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 36px">
+          <button onClick="{{ pickFinale }}" style="cursor: pointer; background: transparent; border: 1px solid rgba(214,216,222,0.2); color: #9a9ca3; padding: 12px 26px; font-family: inherit; font-size: 13.5px; letter-spacing: 0.12em">로그라인 · 완결 방향</button>
+          <button style="cursor: default; background: rgba(126,14,31,0.25); border: 1px solid rgba(201,32,60,0.6); color: #eceef2; padding: 12px 26px; font-family: inherit; font-size: 13.5px; letter-spacing: 0.12em">세르카디아 건국 배경</button>
+        </div>
+        <p style="max-width: 700px; margin: 0 auto 36px; text-align: center; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">몽테르의 희생을 훔쳐 세워진 제국. 항목마다 <span style="color: #b8bac0">실제 진실</span>과 <span style="color: #d0405a">황실의 공식 기록</span>을 대조한다.</p>
+        <div style="display: grid; gap: 14px; margin-bottom: 14px">
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">건국 이전</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">팔공국 연합</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">여덟 공국이 독립된 법·군대·세금을 유지하되 외교와 국방을 연합회의에서 결정했다. 몽테르가 실질적 수장으로 가장 많은 병력·군비·곡물을 부담했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">여덟 공국은 지도자 없이 분열되어 있었고, 세르카디아가 행정으로 간신히 질서를 유지했다고 가르친다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄이 되찾으려는 것은 사유지가 아니라 선조가 실제로 책임졌던 연합의 주도권이다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">건국 이전</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르와 세르카디아의 대비</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르는 가주와 후계자까지 직접 전장에 나가 피와 희생으로 영향력을 얻었다. 가장 작은 세르카디아는 군사를 거의 내지 않고 회의록·외교·세금·중재를 장악해 명분과 기록으로 힘을 키웠다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르는 전쟁을 숭배한 군벌, 세르카디아는 무모한 군인을 통제한 문명적 정치 세력으로 묘사한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄과 세라핀의 전투력·정치력 대비의 역사적 원형.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">권력 장악</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르의 원칙을 이용</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아는 군량 지연·공국 간 분쟁·외교 결렬을 의도적으로 만들고 ‘권한을 넘기지 않으면 민간인이 죽는다’는 상황을 반복했다. 몽테르는 사람을 살리기 위해 군량·외교·징세·회의 소집권을 한시적으로 양보했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">위기 때마다 몽테르가 행정 능력을 보이지 못해 세르카디아가 책임을 떠맡았다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>몽테르의 고결함이 약점으로 악용되었다는 건국 비극의 핵심.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">백년전쟁 시작</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">브레노르와 최초의 비밀 협약</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아 공국은 연합 내 권력을 얻기 위해 브레노르 왕실에 요새·보급로·동원 시기 정보를 넘겼다. 브레노르는 세르카디아 본토를 피하고 몽테르·브레발 방면을 공격했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">브레노르의 갑작스러운 침공에서 세르카디아가 외교와 행정으로 팔공국을 구했다고 선전한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>백년전쟁과 제국 건국을 하나의 계획으로 묶는 최심부 반전.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">권력 장악</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">연합보전관 · 전시 통치권</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">카시안 아우렐리우스는 외침·곡물 혼란·세금 거부를 동시에 조성한 뒤 단일 행정권을 요구했다. 몽테르는 통합 군사 지휘권을 유지하는 조건으로 임시 권한을 승인했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">여덟 공작이 카시안의 탁월함을 인정해 자발적으로 전시 전권을 위임했다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>몽테르는 검을 가졌지만 돈·식량·정보·명령서는 세르카디아가 쥐게 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #d0405a">결정적 배신</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르군 전장 고립</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아는 ‘민간인 거주지로 적이 향한다’는 절반의 진실로 몽테르 주력군을 유인하고, 상반된 보급·집결 명령으로 원군을 흩었다. 몽테르 공작과 성인 후계자들이 후위를 지키다 전사했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르 공작이 연합회의를 무시하고 개인적 전공을 위해 독단 진격해 부대를 전멸시켰다고 발표한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>후대 트리스탄의 황명 불복종도 같은 프레임으로 기록되는 원형.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #d0405a">결정적 배신</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">피의 평의회</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르군이 고립된 날, 세르카디아가 고용한 용병들이 몽테르 장비와 복제 인장을 사용해 연합회의 귀족·관리를 살해했다. 카시안은 성문·문서고·조폐소·곡물창고를 장악했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르가 다른 공작들을 죽이고 왕이 되려 한 쿠데타였으며, 카시안이 목숨을 걸고 연합을 구했다고 선전한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>황실 박물관의 위조 명령서와 공식 건국화가 1차 조사의 오도 자료가 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">권력 장악</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">나머지 공국 포섭</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">로슈브륀에는 교역 특권, 브레발에는 방위비 면제, 발레린에는 혼인과 요직, 오멜라크에는 채무 탕감, 코르벨·벨마레에는 몽테르 지배 공포를 제시했다. 동시에 비리와 가족을 협박했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">모든 공국이 몽테르의 폭정을 두려워해 만장일치로 카시안을 추대했다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>세르카디아가 무력이 아닌 욕망·공포·문서로 제국을 세웠음을 보여 준다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">권력 장악</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">임시 서명과 건국헌장 교체</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">공작들이 서명한 것은 전쟁 종료 때까지의 임시 ‘연합수호자’ 권한이었다. 카시안은 서명 뒤 조항을 바꿔 각 공국이 주권을 양도한 문서로 만들고 원본을 소각했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">현존 건국헌장을 여덟 공국의 자유로운 통합 선언으로 취급한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>최심부 서고에서 초안과 최종본의 필체·봉인 차이가 결정적 증거가 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">몽테르 굴복</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">어린 후계자의 선택</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">살아남은 미성년 몽테르 후계자는 외침과 내전을 동시에 막기 위해, 공작가 존속과 백성 보호를 조건으로 세르카디아 왕관을 인정했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르 후계자가 가문의 반역을 자백하고 황실의 자비를 청했다고 왜곡한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄은 이를 굴욕으로 여기지만, 이네스는 선조가 왕관보다 사람을 택했음을 이해한다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">제국 성립</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">카시안 아우렐리우스의 즉위</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">카시안은 수년간 연합수호자로 반대 세력을 제거하고 법·화폐·군대·세금을 통합한 뒤 초대 황제가 되었다. 몽테르는 즉위식에 참석하지 않았다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">여덟 공작이 카시안에게 왕관을 바쳤고, 몽테르가 가장 먼저 무릎 꿇었다는 건국화를 제작한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>세라핀의 정통성이 ‘자발적 통합’이라는 거짓 위에 서 있다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">제국 체제</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르 가문 존속</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">황실은 북부 방위 능력과 반란 위험 때문에 몽테르를 멸문하지 못했다. 외교·징세권 일부를 빼앗고 영구 국경 방위 의무를 부과해 계속 소모했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">반역 가문의 무용을 아낀 초대 황제가 공작위를 남겨 준 자비라고 가르친다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>몽테르가 피해자이면서 황실 은혜를 입은 죄인처럼 취급되는 모순.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">백년전쟁</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">제국 수립 후에도 전쟁을 끝내지 않은 이유</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">전쟁은 몽테르를 국경에 묶고 전쟁세·징병·계엄·검열·귀족 사병 통합을 정당화했다. 브레노르 왕실도 내부 결속과 광산·교역 이익을 얻었다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">브레노르의 끝없는 침략성과 몽테르의 강경함 때문에 평화가 불가능했다고 발표한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>세라핀이 ‘국가 안정’이라는 이름으로 전쟁 구조를 계승한 이유.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">백년전쟁</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">진짜 전쟁, 조절된 종전</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">병사와 민간인은 실제로 서로 죽였고 대부분의 장군도 공모를 몰랐다. 양국 지배층은 평화가 가까워질 때 국경 습격·암살·허위 정보로 협상만 깨뜨렸다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">왕실이 백 년 동안 끈질기게 평화를 시도했으나 브레노르와 몽테르 강경파가 방해했다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>음모가 ‘가짜 전쟁’이 아니라 더 잔혹한 ‘끝낼 수 있었던 진짜 전쟁’이 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">백년전쟁</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">세대별 비밀 협약 조항</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아 핵심지는 공격하지 않고 몽테르·브레발에서 주로 싸운다. 수도는 함락하지 않는다. 종전 여론이 커지면 국경 사건을 만든다. 평화파 명단과 전쟁 이익을 공유하고, 몽테르가 우세하면 보급을 끊는다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">협약의 존재 자체를 지우고 양국의 모든 비공식 접촉을 포로 교환·평화 교섭으로 분류한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>최심부 서고에서 황실과 브레노르 왕실의 세대별 갱신본이 발견된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">종전</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">트리스탄의 독자 군사 체계</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">반복되는 명령 오류를 간파한 트리스탄은 몽테르령 생산·민간 상단·국경 제후·그림자 정보망으로 황실 보급 없이 싸우는 체계를 만들었다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">황실 통제를 거부하고 사병을 비대화한 위험한 군벌 행동으로 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>단순히 강해서가 아니라 구조를 읽고 깨뜨린 지휘관임을 보여 준다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">종전</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">브레노르를 계산 이상으로 압도</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">황실은 몽테르가 완승하지 못할 것으로 예상했으나, 트리스탄이 정지 명령을 거부하고 브레노르 주력군·요새·보급망을 연쇄 붕괴시켰다. 황실은 공개적으로 적국을 구할 수 없어 종전을 받아들였다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">브레노르 지휘부의 우연한 혼란 덕분에 트리스탄의 무모한 도박이 성공했다고 내부 평가한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>종전이 황실의 업적이 아니라, 황실의 방해까지 꺾은 몽테르의 승리임이 밝혀진다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">종전 이후</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">황실이 트리스탄을 두려워한 이유</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">전쟁이 끝나며 몽테르를 국경에 묶을 명분이 사라졌고, 트리스탄은 독립 군대·국민적 명성·황실로 검을 돌릴 시간을 얻었다. 황실은 치하를 명분으로 군대 해체·정보원 제거·암살을 준비했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">전쟁 영웅의 과도한 야심을 황실이 인내하며 통제했다고 발표한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄의 반역이 가문의 복수이자 제거당하기 전의 선제 대응이 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">공식 역사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">‘몽테르는 전쟁을 이용한 군벌’</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르의 영향력은 가장 많은 피와 자원을 부담해 얻은 신뢰였다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">군사력을 독점해 다른 공국을 협박했으며, 가주가 전장에 나선 전통은 야만적 전쟁 숭배라고 묘사한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스가 몽테르의 구전 역시 자기합리화인지 의심하게 한다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">공식 역사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">‘몽테르가 전쟁을 확대’</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르는 세르카디아가 만든 함정과 민간인 희생을 막기 위해 명령을 거부했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">독단 진격과 강경한 배상 요구로 전쟁과 희생을 늘렸다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄의 실제 불복종 사례와 결합되어 가장 설득력 있는 거짓이 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">공식 역사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">‘팔공국은 자발적으로 통합’</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">협박·뇌물·인질·문서 교체로 주권을 강탈했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">분열을 끝내기 위해 여덟 공작이 만장일치로 황제를 선택했다고 교육한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>세라핀은 ‘제국 해체가 곧 내전’이라는 믿음을 진심으로 갖게 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">공식 역사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">‘세르카디아는 고대 모국의 이름’</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">제국명은 가장 작은 세르카디아 공국의 이름을 전체에 강제한 것이다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아가 여덟 공국을 포괄한 고대 왕국명이며 공국이 그 이름을 보존했다고 비석·어원을 조작한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>황실이 언어·교육까지 통치 도구로 사용했음을 드러낸다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">증거 말살</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">문서 · 증인 제거</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">연합 문서고 화재를 위장해 불리한 자료만 태우고, 서기관·전령을 매수하거나 처형했다. 각 공국의 연대기와 몽테르 족보를 황실 승인 사본으로 교체했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">전쟁과 쿠데타의 혼란으로 원본이 자연 소실되었다고 설명한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>원본이 극소수만 최심부와 몽테르 비밀 기록에 남게 되는 이유.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">기억 조작</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">교육 · 종교 · 예술 동원</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">학교·성직자·궁정 화가·음유시인·건국 기념극을 통해 카시안을 구국 영웅, 몽테르를 피에 굶주린 폭군으로 반복했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">국민 통합을 위한 애국 교육이라고 부른다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>몇 세대 후에는 거짓을 지키는 사람이 아니라, 거짓을 진실로 믿는 인물이 다수가 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">몽테르 기록</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">가문에 전해진 불완전한 진실</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">공작 후계자에게만 상반된 명령서·위조 인장 차이·강요된 서약 초안이 전달되었으나 세월 속에 일부가 사라졌다. 브레노르와의 장기 공모까지는 알지 못한다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">몽테르의 비밀 기록을 반역 가문이 만든 위조 문서라고 규정한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄은 배신을 확신하지만, 모든 판단을 이네스에게 설명할 결정적 증거가 없다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">1차 조사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">접근 범위의 한계</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">이네스는 일반 역사서고와 제1비밀서고까지만 들어간다. 최심부 서고는 황제 인장과 직계 혈통의 마력이 필요하다. 외부 서고에는 발견되어도 안전한 ‘사실에 가까운 거짓’만 남아 있다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">제1비밀서고를 검열되지 않은 내부 기록처럼 보이게 설계한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스가 거짓을 맹신해서가 아니라, 제한된 진짜 증거로 합리적인 오판을 하게 한다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">1차 조사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">트리스탄의 철수 명령 거부</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">브레발 국경 도시를 버리라는 명령은 브레노르에 민간인을 내주고 학살을 전쟁 선전에 이용하려는 계획이었다. 트리스탄은 도시를 구하기 위해 진격했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">합리적 철수 명령을 무시해 수천 명을 위험에 빠뜨렸고, 적의 실수로 우연히 이겼다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스는 함께 싸웠던 전우의 실제 사망자 명단을 보고 트리스탄의 판단을 의심한다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">1차 조사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">군량 수송대 강탈</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">군량은 원래 몽테르군 몫이었으나 황실이 진격 지연을 약속하고 다른 전선으로 돌렸다. 트리스탄은 굶는 병사를 살리기 위해 되찾았다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">자기 전공을 위해 타 부대의 식량을 빼앗고 황실 관리를 감금했다고 적는다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>트리스탄이 다른 병사까지 희생하는 인물처럼 보이는 자료.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">1차 조사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">황실 지휘관 즉결 처형</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">지휘관들은 몽테르의 진격로를 브레노르에 넘기던 다단계 연락책이었다. 직접 황실을 가리키는 증거가 없어 트리스탄은 즉시 처형만 했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">자신을 견제하는 충직한 황실 장교를 군법 절차 없이 살해했다고 기록한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스는 트리스탄이 권위에 도전한 자를 제거한다고 오해한다.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">1차 조사</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">마지막 공세의 황명 불복종</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">‘평화 협상’은 브레노르에 재정비 시간을 주고 전쟁 균형을 복구하려는 회담이었다. 트리스탄은 정지 명령을 무시해 전쟁을 끝냈다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">협상 중 독단 공격으로 제국을 파멸에 걸었고, 브레노르의 예상 밖 혼란으로 운 좋게 승리했다고 내부 평가한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스가 자신의 전쟁 영웅 서사와 도덕성을 가장 크게 의심하는 계기.</div>
+          </div>
+          <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">정보 통제</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">세라핀의 오해 강화</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세라핀은 기록의 편향 가능성을 인정하면서도 ‘희생이 실재했다’고 말한다. 그는 이네스가 읽을 자료와 접근 권한을 이미 계산했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">자신은 황실에도 비판적인 공정한 통치자처럼 행동한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>노골적인 거짓보다 ‘선택 가능한 정보의 범위’를 통제하는 세라핀의 방식.</div>
+          </div>
+          <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #d0405a">최종 폭로</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">최심부 서고의 원본</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">건국헌장 초안, 브레노르 비밀 협약, 보급 원본, 평화파 제거 명단, 세라핀 대의 최근 서신이 함께 보관되어 있다. 1차 조사에서 본 동일 사건의 인과가 완전히 뒤집힌다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">존재하지 않는 서고이며, 관련 소문은 반역자의 망상으로 취급한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스가 트리스탄의 불복종이 더 많은 생명을 살린 선택이었음을 깨닫는다.</div>
+          </div>
+          <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #d0405a">개인사 폭로</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">이네스의 고향 습격</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">이네스가 전쟁 고아가 된 마을은, 종전 여론을 꺾고 징병·전쟁세를 확대하기 위해 세르카디아가 좌표와 경비 교대 시간을 브레노르에 넘긴 표적이었다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">브레노르의 무차별적 야만성을 보여 주는 대표 학살 사건으로 선전한다.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스·트리스탄의 만남과 삼각관계까지 황실의 영구 전쟁이 낳은 결과가 된다.</div>
+          </div>
+          <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 28px 34px">
+            <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #d0405a">최종 핵심</div>
+            <div style="margin: 8px 0 16px; font-size: 18px; color: #eceef2; letter-spacing: 0.05em">몽테르의 희생을 훔친 제국</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px">
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 8px">실제 진실</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아는 몽테르가 백성과 동맹을 버리지 못한다는 원칙을 인질로 삼고, 모두를 살리기 위한 굴복을 죄의 자백으로 바꾸었다. 이후 백 년의 실제 죽음을 양국 왕실의 통치 도구로 사용했다.</p></div>
+              <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 8px">황실의 공식 기록</div><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세르카디아 황실이 군벌 몽테르와 야만국 브레노르로부터 문명과 평화를 지켰다는 국가 신화.</p></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(214,216,222,0.08); font-size: 13px; line-height: 1.7; color: #7c7e85"><span style="color: #d0405a">작품 내 활용 — </span>이네스가 세라핀을 쓰러뜨리는 것은 연인의 복수이자, 수많은 죽음을 생산한 체제의 종결이다.</div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tabFinale }}" hint-placeholder-val="{{ true }}">
+      <div style="border: 1px solid rgba(214,216,222,0.16); background: #141113; padding: 46px 52px">
+        <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.28em; color: #d0405a; margin-bottom: 16px">LOGLINE</div>
+        <p style="margin: 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">브레노르와의 백년전쟁을 끝낸 몽테르 공작 트리스탄은 빼앗긴 황위를 되찾기 위해 반역을 준비한다. 그의 그림자 이네스는 명령을 거스르고 황궁에 잠입해 온화한 세라핀에게 마음을 열지만, 황실 서고에서 발견한 조작된 기록 때문에 트리스탄을 무모한 전쟁 영웅으로 오해한다. 이후 최심부 서고에서 세르카디아와 브레노르가 전쟁을 의도적으로 연장해 왔다는 진실과 세라핀이 자신을 처음부터 이용했다는 사실을 알게 되고, 세라핀의 칼에 쓰러진다. 트리스탄은 자신의 전 생명력을 이네스에게 넘기고 죽으며, 이네스는 두 개의 마검으로 세라핀을 쓰러뜨린 뒤 ‘얼굴 없는 여제’가 되어 몽테르를 황가로 복권한다.</p>
+        <div style="height: 1px; background: rgba(214,216,222,0.14); margin: 36px 0"></div>
+        <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.28em; color: #d0405a; margin-bottom: 16px">ENDING</div>
+        <p style="margin: 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">트리스탄이 이네스에게 전 생명력을 이전하고 사망한다. 이네스는 세라핀을 쓰러뜨리고 황제에 올라 몽테르 가문을 황가로 복권하며, 열 달 뒤 트리스탄을 빼닮은 아들을 낳는다. 다른 배우자를 두지 않고 황금기를 연 뒤 아들에게 황위를 물려준다.</p>
+      </div>
+      </sc-if>
+    </sc-if>
+  </section>
+</main>
+
+<footer style="border-top: 1px solid rgba(214,216,222,0.14); padding: 56px 32px 64px; text-align: center">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px">
+    <span style="width: 70px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+    <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+    <span style="width: 70px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+  </div>
+  <div style="font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.36em; color: #d8dade">CRIMSON TARTE</div>
+  <div style="margin-top: 10px; font-size: 13px; letter-spacing: 0.16em; color: #7c7e85">장편 로맨스 판타지 웹소설 · 출판사 제안용 작품 소개</div>
+  <div style="margin-top: 6px; font-size: 12px; color: #55575e">관계 · 회차별 줄거리 자료는 추후 추가 예정</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;titleOverlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;표지&quot;},&quot;spoilerGuard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;콘텐츠&quot;}}">
+class Component extends DCLogic {
+  state = { revealed: false, endTab: 'finale', isMobile: false, menuOpen: false };
+  componentDidMount() {
+    this._onResize = () => {
+      const isMobile = window.innerWidth < 1000;
+      this.setState(s => ({ isMobile, menuOpen: isMobile ? s.menuOpen : false }));
+    };
+    window.addEventListener('resize', this._onResize);
+    this._onResize();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+  }
+  renderVals() {
+    const guard = (this.props.spoilerGuard ?? true) && !this.state.revealed;
+    return {
+      showTitleOverlay: this.props.titleOverlay ?? true,
+      guard,
+      open: !guard,
+      reveal: () => this.setState({ revealed: true }),
+      tabFinale: this.state.endTab === 'finale',
+      tabFounding: this.state.endTab === 'founding',
+      pickFinale: () => this.setState({ endTab: 'finale' }),
+      pickFounding: () => this.setState({ endTab: 'founding' }),
+      isMobile: this.state.isMobile,
+      isDesktop: !this.state.isMobile,
+      menuOpen: this.state.isMobile && this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>
