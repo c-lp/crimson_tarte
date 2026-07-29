@@ -28,8 +28,9 @@
     <div style="display: flex; gap: 26px; font-size: 13px; letter-spacing: 0.14em; color: #a5a7ad; white-space: nowrap">
       <a href="#overview" style="color: #a5a7ad">개요</a>
       <a href="#story" style="color: #a5a7ad">소개</a>
-      <a href="#intent" style="color: #a5a7ad">기획 의도</a>
       <a href="#characters" style="color: #a5a7ad">등장인물</a>
+      <a href="#relations" style="color: #a5a7ad">인물 관계</a>
+      <a href="#intent" style="color: #a5a7ad">기획 의도</a>
       <a href="#symbols" style="color: #a5a7ad">상징</a>
       <a href="#lore" style="color: #a5a7ad">세계관</a>
       <a href="#world" style="color: #a5a7ad">장소</a>
@@ -45,8 +46,9 @@
     <div style="position: absolute; top: 100%; left: 0; right: 0; background: rgba(13,11,12,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(214,216,222,0.14); display: flex; flex-direction: column; padding: 12px 0">
       <a href="#overview" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">개요</a>
       <a href="#story" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">소개</a>
-      <a href="#intent" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">기획 의도</a>
       <a href="#characters" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">등장인물</a>
+      <a href="#relations" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">인물 관계</a>
+      <a href="#intent" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">기획 의도</a>
       <a href="#symbols" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">상징</a>
       <a href="#lore" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">세계관</a>
       <a href="#world" onClick="{{ closeMenu }}" style="color: #a5a7ad; font-size: 14px; letter-spacing: 0.14em; padding: 13px 40px">장소</a>
@@ -152,45 +154,6 @@
     </div>
   </section>
 
-  <section id="intent" data-screen-label="기획 의도" style="padding: 110px 0 30px">
-    <div style="text-align: center; margin-bottom: 56px">
-      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">INTENTION</div>
-      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">기획 의도</h2>
-      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
-        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
-        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
-        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
-      </div>
-    </div>
-    <div style="display: grid; gap: 18px">
-      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
-        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">I</div>
-        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">사랑과 소유의 차이</div>
-        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">트리스탄은 이네스를 누구보다 사랑하지만 보호·명령·감금으로 표현한다. 그의 구원은 그녀를 차지하는 것이 아니라 전 생명을 내주고 자유롭게 놓아주는 순간 완성된다.</div></div>
-      </div>
-      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
-        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">II</div>
-        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">신분이 아닌 능력으로 서는 여주</div>
-        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">이네스는 숨겨진 귀족 혈통이 아니라 전쟁 고아·하녀 출신이다. 검·활·지략으로 자신을 증명하고, 최종적으로 누구의 대리인도 아닌 자신의 이름으로 황좌에 오른다.</div></div>
-      </div>
-      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
-        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">III</div>
-        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">선한 얼굴과 선한 선택의 분리</div>
-        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">냉혹한 반역자 트리스탄과 온화한 개혁 군주 세라핀의 인상을 뒤집어, 상대의 거부할 권리를 인정하는가를 선악의 기준으로 삼는다.</div></div>
-      </div>
-      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
-        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">IV</div>
-        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">주종관계와 삼각관계를 성장 구조로 결합</div>
-        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">이네스는 트리스탄의 통제와 세라핀의 조건부 존중을 모두 통과하며 자신의 판단권을 획득한다.</div></div>
-      </div>
-      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
-        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">V</div>
-        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">달콤함과 피가 공존하는 비극적 구원</div>
-        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">핏빛 라즈베리 타르트가 장난·화해·붙잡아 달라는 신호·상실 이후의 삶을 관통한다.</div></div>
-      </div>
-    </div>
-  </section>
-
   <section id="characters" data-screen-label="등장인물" style="padding: 110px 0 30px">
     <div style="text-align: center; margin-bottom: 64px">
       <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">DRAMATIS PERSONAE</div>
@@ -211,7 +174,28 @@
         <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">이네스</h3>
         <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Ines — Shadow of House Montère</div>
         <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">전쟁 고아이자 하녀 출신. 그러나 제국 2위의 검사이며 최고 수준의 전략가다. 트리스탄의 얼굴 없는 그림자로 살아왔으나, 명령을 거스르고 황궁에 잠입하며 처음으로 자신의 판단으로 움직이기 시작한다. 검은 복면 아래에서 검과 활, 지략으로 스스로를 증명해 온 행동형 능력 여주.</p>
-        <details style="margin-top: 26px">
+        <div style="margin-top: 24px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 18px 24px; display: grid; grid-template-columns: 86px 1fr; row-gap: 8px; column-gap: 16px; font-size: 13.5px; line-height: 1.7">
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">이름</div><div style="color: #c8cad0">이네스 아르노 → 이네스 드 몽테르</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">나이 · 키</div><div style="color: #c8cad0">20세 · 157cm</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">신분 · 직업</div><div style="color: #c8cad0">몽테르 공작저 하녀 · 여검사 · 자객 → 세르카디아 여제</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">대외 호칭</div><div style="color: #c8cad0">몽테르의 그림자 · 얼굴 없는 여제</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">출신</div><div style="color: #c8cad0">세르카디아·브레노르 국경의 전쟁 고아</div>
+        </div>
+        <details style="margin-top: 18px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #b8bac0; border: 1px solid rgba(214,216,222,0.25); padding: 10px 20px">상세 프로필 보기 ✦</summary>
+          <div style="margin-top: 18px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 10px 26px 16px">
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">외형</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">긴 검은 생머리, 흑진주 같은 크고 동그란 눈, 긴 속눈썹, 붉은 입술과 옅은 홍조. 작고 날렵하며 마른 듯 단단한 근육질 체형.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">성격 · 인상</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">조용하고 관찰력이 뛰어나며 명령의 목적과 틈을 읽는다. 맹목적으로 복종하기보다 자기 판단과 능력으로 명령 이상의 결과를 만들어 실질적인 도움이 되려 한다. 강한 분리불안과 독립심이 공존한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">핵심 욕망</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">자신의 검과 판단으로 가치 있는 사람이 되는 것. 명령받은 수족이 아니라 스스로 더 좋은 답을 가져오는 꼭 필요한 동반자가 되는 것. 훗날에는 그에게서 벗어나고 싶으면서도 끝까지 붙잡아 주기를 바란다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">결핍 · 잘못</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">유용함과 사랑을 혼동해, 도움이 되는 결과라면 명령 위반과 위험도 감수한다. 트리스탄의 통제를 보호로 이해하면서도 순종 자체를 약속하지 않으며, 자신의 욕망과 그가 길러낸 욕망을 구분하기 어렵다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">과거</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">여덟 살 때 불탄 국경 마을에서 트리스탄에게 발견되어 하녀가 된다. 그림자 계약 직후 사고사로 공표되고 북쪽 별관에 숨겨져, 오직 그를 교사이자 세계로 의지하며 마검술·전술·잠입을 수련한다. 열 살 무렵 처음 라즈베리 잼 타르트를 선물받고 밤에 주방에 잠입해 보답한 뒤, 명령의 목적과 더 유용한 결과를 우선하는 그림자로 성장한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">서사 변화</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">주군의 명령을 수행하는 그림자 → 황실 기록으로 주군을 의심하는 개인 → 두 남자의 통제를 모두 거부하는 판단자 → 자신의 이름으로 즉위한 여제.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">전투 · 능력</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">제국에서 트리스탄 다음가는 검사. 푸른 마검, 활, 단검, 잠입, 변장, 정보 분석, 매복, 방어와 변칙 검술, 전술 판단에 탁월.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">상징</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">검은 복면과 후드 · 푸른 마검 · 몽테르 팬던트 · 라즈베리 타르트</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #d0405a; padding-top: 2px">결말 ✦</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">세라핀을 쓰러뜨리고 원본 기록을 공개한다. 스스로 몽테르 공작위를 수여해 이네스 드 몽테르가 되고, 복면을 쓴 ‘얼굴 없는 여제’로 황금기를 연다. 열 달 뒤 트리스탄을 빼닮은 아들을 낳고 다른 배우자를 두지 않은 채 아들에게 황위를 물려준다.</div></div>
+          </div>
+        </details>
+        <details style="margin-top: 14px">
           <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
           <img src="uploads/이네스_character sheet.png" alt="이네스 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16)">
         </details>
@@ -224,7 +208,28 @@
         <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">트리스탄 드 몽테르</h3>
         <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Tristan de Montère — Duke of Montère</div>
         <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">브레노르와의 백년전쟁을 끝낸 제국 최강의 공작이자 검성(劍聖). 빼앗긴 황위를 되찾기 위해 반역을 준비하는 냉혹한 전쟁 영웅으로 보이지만, 이야기의 실제 구원자다. 이네스를 누구보다 사랑하면서도 그 사랑을 보호와 명령, 감금으로밖에 표현하지 못한다. 좌우명 — “Strength is not given. It is demonstrated.”</p>
-        <details style="margin-top: 26px">
+        <div style="margin-top: 24px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 18px 24px; display: grid; grid-template-columns: 86px 1fr; row-gap: 8px; column-gap: 16px; font-size: 13.5px; line-height: 1.7; text-align: left">
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">이름</div><div style="color: #c8cad0">트리스탄 드 몽테르</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">나이 · 키</div><div style="color: #c8cad0">25세 · 196cm</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">신분 · 직업</div><div style="color: #c8cad0">몽테르 공작 · 북방칠령의 군사적 수장 · 제국 최고 검사</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">대외 호칭</div><div style="color: #c8cad0">몽테르 공작 · 제국의 검 · 백년전쟁 종결자</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">출신</div><div style="color: #c8cad0">몽테르 공작가 장남</div>
+        </div>
+        <details style="margin-top: 18px; text-align: left">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #b8bac0; border: 1px solid rgba(214,216,222,0.25); padding: 10px 20px">상세 프로필 보기 ✦</summary>
+          <div style="margin-top: 18px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 10px 26px 16px">
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">외형</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">짧고 깔끔하게 넘긴 은발 포마드, 회색 눈동자, 두꺼운 눈썹과 가로로 긴 눈, 날렵한 턱선. 넓은 어깨·단단한 가슴·좁은 허리의 거대한 V자 체형.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">성격 · 인상</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">냉정하고 오만하지만 감정 표현이 미숙하다. 이네스의 독자적 판단과 유능함을 사랑하면서도, 그녀가 명령 밖에서 움직이는 순간 위험과 타인과의 관계를 과대상상해 보호를 분노·명령·통제로 표현한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">핵심 욕망</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">몽테르의 정통성과 제국의 안전을 회복하는 것. 그러나 실제로는 자유를 가진 이네스에게 선택받고, 명령받은 수족이 아니라 스스로 더 좋은 결과를 가져오는 동반자로 곁에 두려는 마음이 더 크다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">결핍 · 잘못</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">사랑받을 자신이 없어 이네스의 선택지를 통제한다. 그녀가 명령 밖에서 더 좋은 결과를 만들 때 자랑스러워하면서도 자율성은 허락하지 못하는 모순을 지닌다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">과거</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">열세 살에 공작위를 이어 전장에 서고, 폐허에서 여덟 살 이네스에게 동질감과 연민을 느낀다. 그녀를 사고사로 위장해 숨긴 뒤 유일한 교사가 된다. 사춘기에는 기사에게 ‘10대 소녀들이 무엇을 좋아하는지’ 물어 라즈베리 타르트를 건네고 자신이 좋아한다고 거짓말한다. 열아홉에 설렘을 자각하고, 스물다섯에 책임감이 사랑과 소유욕으로 변한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">서사 변화</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">완벽한 주군과 전쟁 영웅 → 이네스를 통제하는 집착남 → 질투로 황궁을 파괴한 반역자 → 모든 권력과 생명을 포기해 사랑을 완성하는 비극적 구원자.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">전투 · 능력</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">제국 최강. 보랏빛 마력을 두른 대검, 정면 돌파, 압도적 파괴력과 대규모 전장 지휘, 독립 보급 체계와 전략 설계.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">상징</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">보랏빛 대검 · 은빛 장검의 몽테르 문장 · 서재의 라즈베리 타르트</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #d0405a; padding-top: 2px">결말 ✦</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">죽어가는 이네스에게 전 생명력을 넘긴다. ‘고작 하녀 한 명을 원하는 마음이 황제가 되고 싶은 마음보다 컸다’고 고백하고, ‘누구의 그림자도 되지 말라’는 유언을 남긴 뒤 평범한 부부와 아이의 꿈을 꾸며 사망한다.</div></div>
+          </div>
+        </details>
+        <details style="margin-top: 14px; text-align: left">
           <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
           <img src="uploads/트리스탄_character sheet.png" alt="트리스탄 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16); text-align: left">
         </details>
@@ -243,12 +248,175 @@
         <h3 style="margin: 12px 0 4px; font-weight: 500; font-size: 32px; letter-spacing: 0.1em; color: #eceef2">세라핀 아우렐리우스</h3>
         <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: #9a9ca3">Seraphin Aurelius — Crown Prince, the Young Emperor</div>
         <p style="margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; color: #b8bac0">온화한 개혁 군주의 얼굴을 한 황태자이자 젊은 황제. 잠입한 이네스의 마음을 여는 다정한 존중의 인물처럼 보이지만, 그 존중은 처음부터 조건부였다. 선한 얼굴과 선한 선택이 같지 않음을 보여 주는, 이 이야기의 가장 서늘한 반전. 신조 — “Wisdom guides. Grace protects.”</p>
-        <details style="margin-top: 26px">
+        <div style="margin-top: 24px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 18px 24px; display: grid; grid-template-columns: 86px 1fr; row-gap: 8px; column-gap: 16px; font-size: 13.5px; line-height: 1.7">
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">이름</div><div style="color: #c8cad0">세라핀 아우렐리우스</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">나이</div><div style="color: #c8cad0">20대 초반</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">신분 · 직업</div><div style="color: #c8cad0">황태자 → 세르카디아 황제</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">대외 호칭</div><div style="color: #c8cad0">전하 → 폐하</div>
+          <div style="letter-spacing: 0.14em; color: #9a9ca3">출신</div><div style="color: #c8cad0">세르카디아 아우렐리우스 황가</div>
+        </div>
+        <details style="margin-top: 18px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #b8bac0; border: 1px solid rgba(214,216,222,0.25); padding: 10px 20px">상세 프로필 보기 ✦</summary>
+          <div style="margin-top: 18px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 10px 26px 16px">
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">외형</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">밝고 부드러운 색의 짧고 단정한 머리, 동그랗고 큰 눈, 날렵한 얼굴선, 단단한 몸을 지닌 아름다운 미청년. 늘 온화한 미소를 머금는다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">성격 · 인상</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">지혜롭고 예의 바르며 실제로 빈민과 하급자를 배려한다. 불필요한 잔혹함을 싫어하지만, 국가 질서를 위해 개인의 생명과 자유를 비용으로 계산할 수 있다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">핵심 욕망</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">분열된 제국을 하나로 유지하고 아우렐리우스 왕조의 통치를 지속하는 것. 트리스탄의 군사력과 이네스의 능력을 황실 질서 안으로 흡수하려 한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">결핍 · 잘못</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">존중과 자유를 제안하지만 그것은 상대가 황실을 선택할 때만 유효하다. 타인의 거부를 받아들이지 못하면서 자신의 통제를 합리적 통치로 믿는다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">과거</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">황태자 시절부터 황실 최심부의 건국·전쟁 기록을 넘겨받는다. 이네스의 정체와 몽테르 팬던트를 알아보고, 그녀를 트리스탄에게서 떼어내 미끼이자 황실 기사로 포섭하려 한다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">서사 변화</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">다정한 황태자·개혁 군주 → 이네스의 판단을 존중하는 듯한 연정 상대 → 정보 접근을 통제한 설계자 → 백년의 희생을 질서의 비용으로 정당화하고 이네스를 직접 베는 최종 적대자.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">전투 · 능력</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">검술과 정치 모두 상급. 황실 근위대·행정·기록·명분·정보망을 활용하는 통치형 전투자. 트리스탄보다 무력은 약하지만 체제 전체를 무기로 쓴다.</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #9a9ca3; padding-top: 2px">상징</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">태양과 황금의 황실 문장 · 온화한 미소 · 최심부 서고의 열쇠</div></div>
+            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(214,216,222,0.08)"><div style="font-size: 12px; letter-spacing: 0.14em; color: #d0405a; padding-top: 2px">결말 ✦</div><div style="font-size: 14px; line-height: 1.8; color: #a5a7ad">이네스의 거부와 진실 공개를 막으려다 그녀를 벤다. 트리스탄의 희생으로 되살아난 이네스가 두 개의 마검을 들어 그를 쓰러뜨리며 아우렐리우스 직계 왕조가 끝난다.</div></div>
+          </div>
+        </details>
+        <details style="margin-top: 14px">
           <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: #d0405a; border: 1px solid rgba(201,32,60,0.45); padding: 10px 20px">캐릭터 시트 보기 ✦</summary>
           <img src="uploads/세라핀_character sheet.png" alt="세라핀 캐릭터 시트" style="display: block; width: 100%; margin-top: 18px; border: 1px solid rgba(214,216,222,0.16)">
         </details>
       </div>
     </article>
+  </section>
+
+  <section id="relations" data-screen-label="인물 관계" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">RELATIONS</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">인물 관계</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+
+    <div style="position: relative; max-width: 720px; height: 420px; margin: 0 auto 72px">
+      <svg style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+        <line x1="50%" y1="16%" x2="16%" y2="74%" stroke="rgba(201,32,60,0.55)" stroke-width="1.5"></line>
+        <line x1="50%" y1="16%" x2="84%" y2="74%" stroke="rgba(214,216,222,0.35)" stroke-width="1.5" stroke-dasharray="6 5"></line>
+        <line x1="16%" y1="74%" x2="84%" y2="74%" stroke="rgba(214,216,222,0.35)" stroke-width="1.5" stroke-dasharray="6 5"></line>
+      </svg>
+      <div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 160px; text-align: center">
+        <img src="uploads/이네스.png" alt="이네스" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(201,32,60,0.6); display: block; margin: 0 auto">
+        <div style="margin-top: 10px; font-size: 16px; color: #eceef2; letter-spacing: 0.08em">이네스</div>
+        <div style="font-size: 11.5px; letter-spacing: 0.14em; color: #9a9ca3">몽테르의 그림자</div>
+      </div>
+      <div style="position: absolute; left: 16%; bottom: 0; transform: translateX(-50%); width: 160px; text-align: center">
+        <img src="uploads/트리스탄.png" alt="트리스탄" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(214,216,222,0.4); display: block; margin: 0 auto">
+        <div style="margin-top: 10px; font-size: 16px; color: #eceef2; letter-spacing: 0.08em">트리스탄</div>
+        <div style="font-size: 11.5px; letter-spacing: 0.14em; color: #9a9ca3">몽테르 공작</div>
+      </div>
+      <div style="position: absolute; left: 84%; bottom: 0; transform: translateX(-50%); width: 160px; text-align: center">
+        <img src="uploads/세라핀.png" alt="세라핀" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(214,216,222,0.4); display: block; margin: 0 auto">
+        <div style="margin-top: 10px; font-size: 16px; color: #eceef2; letter-spacing: 0.08em">세라핀</div>
+        <div style="font-size: 11.5px; letter-spacing: 0.14em; color: #9a9ca3">젊은 황제</div>
+      </div>
+      <div style="position: absolute; left: 28%; top: 44%; transform: translate(-50%, -50%); background: #141113; border: 1px solid rgba(201,32,60,0.5); color: #d0405a; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px; white-space: nowrap">주군과 그림자 · 연인</div>
+      <div style="position: absolute; left: 72%; top: 44%; transform: translate(-50%, -50%); background: #141113; border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px; white-space: nowrap">조건부 존중 · 포섭</div>
+      <div style="position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); background: #141113; border: 1px solid rgba(214,216,222,0.25); color: #b8bac0; font-size: 12px; letter-spacing: 0.1em; padding: 6px 12px; white-space: nowrap">황위를 둘러싼 숙적</div>
+    </div>
+
+    <div style="display: grid; gap: 18px; margin-bottom: 56px">
+      <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.08), #141113); padding: 32px 38px">
+        <div style="font-size: 19px; color: #eceef2; letter-spacing: 0.06em">이네스 <span style="color: #7e0e1f">⟷</span> 트리스탄 <span style="font-size: 13px; color: #9a9ca3; letter-spacing: 0.12em; margin-left: 8px">주군과 그림자, 연인</span></div>
+        <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">전쟁터에서 만난 여덟 살 아이와 열세 살 어린 공작. 트리스탄은 이네스를 사고사로 위장해 숨겨 기르다, 그녀의 의존이 스승에게도 향하자 질투해 모든 수업과 만남을 독점한다. 이네스는 그를 주군이자 구원자, 유일한 교사, 온 세상, 연인으로 사랑하지만 맹목적으로 복종하지 않고 자기 판단과 능력으로 명령 이상의 결과를 만들어 꼭 필요한 존재가 되려 한다. 트리스탄은 그 유능함을 사랑하면서도 명령 밖 행동·타인과의 접촉·독립적 선택을 두려워해 자유를 통제한다.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(214,216,222,0.1)">
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 6px">초반</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">고립이 만든 의존, 유일한 교사와 제자, 서툰 선물과 능동적 보답, 자유로운 선택을 믿지 못하는 미숙한 사랑.</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 6px">후반 회수</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">트리스탄이 전 생명을 내주고 ‘누구의 그림자도 되지 말라’고 놓아주면서, 소유가 사랑으로 바뀐다.</div></div>
+        </div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px">
+        <div style="font-size: 19px; color: #eceef2; letter-spacing: 0.06em">이네스 <span style="color: #7e0e1f">⟷</span> 세라핀 <span style="font-size: 13px; color: #9a9ca3; letter-spacing: 0.12em; margin-left: 8px">조건부 존중</span></div>
+        <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">세라핀은 이네스를 하녀가 아닌 한 사람으로 존중하는 듯 보이고, 이네스는 처음으로 선택권을 얻었다고 느낀다. 그러나 그는 처음부터 정체를 알고 포섭과 미끼로 이용한다.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(214,216,222,0.1)">
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 6px">초반</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">자유와 존중의 가능성, 트리스탄을 의심하게 하는 빛.</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 6px">후반 회수</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">황실을 선택할 때만 허용되는 조건부 존중임이 드러난다.</div></div>
+        </div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px">
+        <div style="font-size: 19px; color: #eceef2; letter-spacing: 0.06em">트리스탄 <span style="color: #7e0e1f">⟷</span> 세라핀 <span style="font-size: 13px; color: #9a9ca3; letter-spacing: 0.12em; margin-left: 8px">정통성의 숙적</span></div>
+        <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">군사력과 정통성을 가진 몽테르 공작 대 기록·명분·중앙 권력을 계승한 황제. 서로가 상대의 체제에 치명적 위협이다.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(214,216,222,0.1)">
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 6px">초반</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">반역자와 개혁 군주의 대립.</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 6px">후반 회수</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">세르카디아 건국과 백년전쟁의 진실을 둘러싼 정통성 전쟁.</div></div>
+        </div>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px">
+        <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.26em; color: #9a9ca3">감정</div>
+        <div style="margin: 8px 0 0; font-size: 19px; color: #eceef2; letter-spacing: 0.06em">이네스의 모순</div>
+        <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #a5a7ad">트리스탄의 집착과 통제에 반항하면서도, 그가 자신을 포기하지 않고 끝까지 붙잡아 주기를 바란다. 애정을 얻고 싶어 하지만 맹목적으로 복종하는 대신 자신의 능력으로 문제를 해결해 그에게 꼭 필요한 사람이 되려 한다. 따라서 사랑을 갈구할수록 오히려 명령의 틈과 목적을 스스로 판단한다.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(214,216,222,0.1)">
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #b8bac0; margin-bottom: 6px">초반</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">독립적 판단과 강한 의존, 결과 중심 충성과 분리불안이 공존하는 주종 로맨스의 긴장.</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.2em; color: #d0405a; margin-bottom: 6px">후반 회수</div><div style="font-size: 13.5px; line-height: 1.8; color: #a5a7ad">황궁으로 떠나기 전 타르트는 ‘명령을 따르기만 한 것이 아니라 내 의지로 당신을 선택하고 도왔다’는 신호가 된다.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">KEY LINES · 핵심 대사</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 56px">
+      <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 36px 40px">
+        <div style="font-size: 19px; line-height: 1.8; color: #eceef2"><span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 0; vertical-align: -10px">“</span>고작 하녀 한 명 데리고 있고 싶은 마음이 황제가 되고 싶은 마음보다 크신 겁니까?<span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 0; vertical-align: -10px">”</span></div>
+        <div style="margin-top: 14px; font-size: 12.5px; letter-spacing: 0.12em; color: #9a9ca3">이네스 — 황궁 작전에서 자신을 배제하는 트리스탄을 도발하는 질문</div>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(214,216,222,0.1); font-size: 13.5px; line-height: 1.8; color: #a5a7ad"><span style="color: #b8bac0">초반 —</span> 트리스탄은 사실 그렇다고 답하고 싶지만 말하지 못한다.<br><span style="color: #d0405a">후반 —</span> 죽기 전 ‘그때 그렇다고 답했어야 했다. 사실은 그 마음이 훨씬 컸다’고 고백한다.</div>
+      </div>
+      <div style="border: 1px solid rgba(201,32,60,0.4); background: linear-gradient(180deg, rgba(126,14,31,0.1), #141113); padding: 36px 40px">
+        <div style="font-size: 19px; line-height: 1.8; color: #eceef2"><span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 0; vertical-align: -10px">“</span>앞으로는 누구의 그림자도 되지 말고 살거라.<span style="color: #7e0e1f; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 0; vertical-align: -10px">”</span></div>
+        <div style="margin-top: 14px; font-size: 12.5px; letter-spacing: 0.12em; color: #9a9ca3">트리스탄 — 평생 요구했던 ‘그림자’의 계약을 스스로 끝내는 유언</div>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(214,216,222,0.1); font-size: 13.5px; line-height: 1.8; color: #a5a7ad"><span style="color: #b8bac0">초반 —</span> 주군이 부하에게 내리는 마지막 명령처럼 들린다.<br><span style="color: #d0405a">후반 —</span> 실제로는 명령에서 해방시키는 최초의 사랑 표현이다.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px">
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+      <span style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.3em; color: #9a9ca3">THEMES · 주제</span>
+      <span style="width: 40px; height: 1px; background: rgba(214,216,222,0.25); display: block"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 32px 36px">
+        <div style="font-size: 18px; color: #eceef2; letter-spacing: 0.05em">충성과 복종</div>
+        <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">이네스는 트리스탄에게 충성하지만 모든 명령에 복종하지는 않는다. 트리스탄은 둘을 동일시하지만, 이네스는 최종적으로 누구의 명령도 아닌 자신의 선택으로 싸우고 통치한다.</p>
+      </div>
+      <div style="border: 1px solid rgba(214,216,222,0.14); border-top: 2px solid rgba(126,14,31,0.6); background: #141113; padding: 32px 36px">
+        <div style="font-size: 18px; color: #eceef2; letter-spacing: 0.05em">친절한 통제와 거친 헌신</div>
+        <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.85; color: #a5a7ad">세라핀은 다정하지만 개인을 국가의 도구로 보고, 트리스탄은 거칠고 통제적이지만 마지막에는 자신의 모든 것을 포기한다. 독자는 태도가 아니라 상대의 거부를 받아들이는가로 선악을 판단하게 된다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="intent" data-screen-label="기획 의도" style="padding: 110px 0 30px">
+    <div style="text-align: center; margin-bottom: 56px">
+      <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.44em; color: #c9203c">INTENTION</div>
+      <h2 style="margin: 14px 0 0; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; color: #eceef2">기획 의도</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px">
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+        <span style="width: 7px; height: 7px; background: #7e0e1f; transform: rotate(45deg); display: block"></span>
+        <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
+      </div>
+    </div>
+    <div style="display: grid; gap: 18px">
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">I</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">강하고 능력 있는 여주, 그보다 유일하게 강한 남주</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">제국의 모두를 압도하는 비밀스러운 능력자인 여자 주인공으로부터는 대리만족을 얻고, 그런 여자 주인공을 유일하게 압도할 만큼 강한 남자 주인공에게 압도되는 매력을 느끼는 것.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">II</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">넓은 제국, 둘만이 중요한 세상</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">세상을 뒤흔들 수 있는 두 사람이 정작 감정적으로는 서로에게만 의지한다는 대비를 통해, 큰 스케일의 세계관과 폐쇄적이고 밀도 높은 로맨스를 동시에 보여준다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">III</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">매력적인 집착</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">트리스탄은 무력과 권력, 신분과 명성까지 모든 면에서 타인을 압도하는 남자. 그런 그가 오직 이네스 한 사람에게만 불안과 소유욕을 드러내며, 그녀의 세상에 자신만 존재하기를 바란다. 세상 누구에게도 흔들리지 않는 남자가 단 한 여자 앞에서만 이성을 잃고 무너지는 모습을 통해, 강자의 독점욕과 취약성이 공존하는 집착 로맨스의 매력을 극대화한다.</div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 72px 1fr; gap: 28px; border: 1px solid rgba(214,216,222,0.14); background: #141113; padding: 32px 38px; align-items: start">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #7e0e1f; text-align: center; line-height: 1">IV</div>
+        <div><div style="font-size: 18px; color: #eceef2; letter-spacing: 0.04em; margin-bottom: 8px">주종관계와 삼각관계의 혼합</div>
+        <div style="font-size: 15px; color: #a5a7ad; line-height: 1.85">통제적이지만 자신을 위해 모든 것을 버릴 수 있는 남자와, 다정하지만 자신의 선택을 황실의 질서 안에서만 허락하는 남자 사이에서 주종관계의 긴장과 삼각관계의 설렘을 함께 느낀다.</div></div>
+      </div>
+    </div>
   </section>
 
   <section id="symbols" data-screen-label="상징" style="padding: 110px 0 30px">
@@ -261,7 +429,7 @@
         <span style="width: 60px; height: 1px; background: rgba(214,216,222,0.3); display: block"></span>
       </div>
     </div>
-    <div style="display: grid; grid-template-columns: 1fr 340px; gap: 44px; align-items: start">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 44px; align-items: start">
       <div style="border: 1px solid rgba(214,216,222,0.16); background: #141113; padding: 44px 48px">
         <p style="margin: 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">‘크림슨 타르트’는 설탕에 졸여 핏빛으로 빛나는 라즈베리 타르트다. 어린 이네스가 단것을 금지당한 트리스탄을 위해 훔쳐 온 타르트를 둘이 반으로 나누어 먹은 뒤, 두 사람 사이의 애정과 화해를 대신하는 암호가 된다.</p>
         <p style="margin: 20px 0 0; font-size: 15.5px; line-height: 2.05; color: #b8bac0">황궁으로 떠나기 전 이네스가 서재에 남긴 타르트는 <em style="color: #d0405a; font-style: normal">‘명령은 거스르지만 당신이 와서 나를 붙잡아 주기를 바란다’</em>는 신호다. 마지막에는 사랑을 소유로 착각한 트리스탄이 생명을 모두 내어 주며 그녀를 놓아주고, 이네스가 그 생명으로 살아가면서 달콤함과 피, 집착과 해방이라는 의미가 완성된다.</p>
@@ -273,12 +441,12 @@
           <span style="background: rgba(126,14,31,0.18); border: 1px solid rgba(201,32,60,0.4); color: #d0405a; padding: 7px 15px; font-size: 13px; letter-spacing: 0.08em">핏빛 타르트</span>
         </div>
       </div>
-      <div style="display: grid; gap: 22px">
-        <div>
+      <div style="display: grid; gap: 22px; min-width: 0">
+        <div style="min-width: 0">
           <image-slot id="tarte-art" shape="rect" style="width: 100%; height: 260px" src="uploads/lasberry_tart_image.png" placeholder="핏빛 라즈베리 타르트 일러스트"></image-slot>
           <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">크림슨 타르트 — 두 사람의 암호</div>
         </div>
-        <div>
+        <div style="min-width: 0">
           <image-slot id="swords-art" shape="rect" style="width: 100%; height: 260px" src="uploads/2swords_image.png" placeholder="보랏빛 대검 · 푸른 마검 일러스트"></image-slot>
           <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">두 개의 마검</div>
         </div>
@@ -425,26 +593,26 @@
       </div>
       <p style="max-width: 640px; margin: 26px auto 0; font-size: 15.5px; line-height: 1.95; color: #a5a7ad">세르카디아 제국과 브레노르 왕국의 백년전쟁, 그 종전 직후. 이야기는 세 개의 무대를 오간다.</p>
     </div>
-    <div style="margin-bottom: 22px">
+    <div style="margin-bottom: 22px; min-width: 0">
       <image-slot id="world-map" shape="rect" fit="contain" style="width: 100%; aspect-ratio: 1672 / 941; height: auto" src="uploads/세르카디아 제국 - 백년전쟁 종전 직후.png" placeholder="세르카디아 제국 지도 / 전경 일러스트"></image-slot>
       <div style="margin-top: 10px; font-size: 12.5px; letter-spacing: 0.1em; color: #7c7e85; text-align: center">세르카디아 제국 — 백년전쟁 종전 직후</div>
     </div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px">
-      <div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px">
+      <div style="min-width: 0">
         <image-slot id="place-montere" shape="rect" style="width: 100%; height: 220px" placeholder="몽테르 공작령 일러스트"></image-slot>
         <div style="margin-top: 14px; text-align: center">
           <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">북부 몽테르 공작령</div>
           <div style="margin-top: 6px; font-size: 13.5px; color: #9a9ca3; line-height: 1.7">트리스탄과 이네스의 본거지.<br>반역이 준비되는 땅.</div>
         </div>
       </div>
-      <div>
+      <div style="min-width: 0">
         <image-slot id="place-breval" shape="rect" style="width: 100%; height: 220px" placeholder="브레발 국경 일러스트"></image-slot>
         <div style="margin-top: 14px; text-align: center">
           <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">브레발 국경</div>
           <div style="margin-top: 6px; font-size: 13.5px; color: #9a9ca3; line-height: 1.7">백년전쟁의 최전선.<br>두 사람의 검이 증명된 곳.</div>
         </div>
       </div>
-      <div>
+      <div style="min-width: 0">
         <image-slot id="place-palace" shape="rect" style="width: 100%; height: 220px" placeholder="황도 · 황궁 일러스트"></image-slot>
         <div style="margin-top: 14px; text-align: center">
           <div style="font-size: 16px; color: #eceef2; letter-spacing: 0.06em">황도와 황궁</div>
